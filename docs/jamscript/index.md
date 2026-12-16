@@ -11,37 +11,17 @@ Services. It hides low-level JAM/PVM plumbing behind a deterministic build
 pipeline, typed application interfaces, managed state, Ownership, deployment,
 and the `jams` CLI.
 
-## Install
+## Choose a development path
 
-```bash
-curl -fsSL https://install.minijam.xyz/jamscript | bash
-```
+| Path | Use it to | Confirmation |
+| --- | --- | --- |
+| [Local DevNode](./getting-started/devnode.md) | Build from source and run a native JAM service on one machine with `jams dev` | Local commit |
+| [MiniJAM deployment](./getting-started/quickstart.md) | Install the published CLI and deploy a managed-toolchain artifact to a configured MiniJAM network | Network finality |
 
-The installer selects the latest published JamScript release and installs:
-
-- the `jams` CLI;
-- the managed compiler/toolchain;
-- the matching native JamScript backend.
-
-Current native release platforms are Linux x86_64 and macOS Apple Silicon.
-See [Installation](./getting-started/installation.md) for version pinning and
-manual installation.
-
-```text
-service.ts
-   ↓
-JamScript compiler / managed toolchain
-   ↓
-service.pvm + service.blob + ABI
-   ↓
-explicit deployment
-   ↓
-MiniJAM
-   ↓
-JamScript backend
-   ↓
-typed client / frontend
-```
+The DevNode can download its pinned prebuilt execution engine. It runs Refine
+and Accumulate locally and persists application state and receipts. Start
+with the counter or explore how it is used in
+[Locus](https://github.com/ArcheLabs/locus).
 
 ## Language and toolchain
 
@@ -50,7 +30,7 @@ and state in JamScript. Canonical release builds use the managed toolchain
 instead of requiring each application project to maintain Rust, LLVM, Node, or
 a MiniJAM source checkout.
 
-Start with the [Quickstart](./getting-started/quickstart.md).
+See [Run a Local DevNode](./getting-started/devnode.md) for a runnable native service example.
 
 ## Managed state
 

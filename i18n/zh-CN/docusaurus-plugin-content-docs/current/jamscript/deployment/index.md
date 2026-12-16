@@ -9,6 +9,8 @@ JamScript 将**构建**与**部署**分离。
 
 Canonical build 生成与网络无关的 Service artifact。Deployment 是之后的 control-plane 操作：选择目标网络、验证 artifact 与网络身份，然后创建 Service。
 
+要在单机运行原生产物并保存状态，请参阅[运行本地 DevNode](../getting-started/devnode.md)。下面的步骤适用于网络部署。
+
 ## 命名网络
 
 Deployment target 应放在项目/网络配置中，而不是写进 Service 源码。

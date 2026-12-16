@@ -1,12 +1,14 @@
 ---
-title: JamScript Quickstart
+title: Deploy to MiniJAM
 description: Install JamScript, create a Service, build it, and deploy it to MiniJAM.
 ---
 
-# JamScript Quickstart
+# Deploy to MiniJAM
 
 This walkthrough installs JamScript, creates a small Service, builds its PVM
 artifacts, and deploys it to a configured MiniJAM network.
+
+For local execution and transaction receipts, follow [Run a Local DevNode](./devnode.md).
 
 ## 1. Install JamScript
 

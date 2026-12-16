@@ -9,6 +9,8 @@ JamScript Client 是已部署 Service 面向应用的接口。
 
 它的目标是在正常应用 API 之下隐藏网络拓扑、proof plumbing 与二进制编码，同时保留显式验证选择。
 
+以下章节介绍连接网络 Backend 的客户端。DevNode 的本地回执用法见[原生 SDK 示例](https://github.com/ArcheLabs/JamScript/blob/main/tools/jam-native/README.md#submit-signed-calls-to-devnode)。
+
 ## 状态查询
 
 默认应用路径会向 Backend 请求 value；Backend 首先确认其 materialized head 与 finalized canonical root 一致。

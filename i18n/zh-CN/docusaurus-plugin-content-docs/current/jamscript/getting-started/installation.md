@@ -5,6 +5,8 @@ description: 安装 JamScript CLI、托管工具链和匹配的 Backend。
 
 # 安装 JamScript
 
+本页介绍发行版 CLI、托管工具链及 MiniJAM Backend。源码版单机开发流程见[本地 DevNode 指南](./devnode.md)。
+
 ## 快速安装
 
 正常开发请直接使用官方 installer：
@@ -128,6 +130,6 @@ installer 只需要 Bash、curl、tar、gzip、awk，以及 `sha256sum` 或 macO
 4. 将 `jams` 和 `jamscript-service-backend` 安装到 `PATH` 中的目录；
 5. 执行 `jams toolchain install` 与 `jams toolchain verify`。
 
-源码构建主要用于开发 JamScript 本身，不再是应用开发的推荐安装方式。
+从源码构建 CLI 并在本机开发原生应用的步骤，请参阅 [DevNode 指南](./devnode.md)。
 
-继续阅读[快速开始](./quickstart.md)。
+继续阅读[部署到 MiniJAM](./quickstart.md)。

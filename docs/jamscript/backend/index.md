@@ -22,6 +22,8 @@ frontend / @jamscript/client
       └── Formal RPC / Work path
 ```
 
+The DevNode serves its own loopback HTTP API for local state and receipts. If you use `jams dev`, see the [DevNode guide](../getting-started/devnode.md).
+
 ## Installation
 
 The normal JamScript installer installs the matching native backend together

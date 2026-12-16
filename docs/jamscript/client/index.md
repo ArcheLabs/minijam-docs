@@ -9,6 +9,8 @@ The JamScript client is the application-facing interface for deployed Services.
 
 Its job is to keep network topology, proof plumbing, and binary encoding below the normal application API while preserving explicit verification choices.
 
+The sections below cover the network-backed client. For local receipts with DevNode, see the [native SDK example](https://github.com/ArcheLabs/JamScript/blob/main/tools/jam-native/README.md#submit-signed-calls-to-devnode).
+
 ## State queries
 
 The default application path asks the backend for a value after the backend confirms that its materialized head matches the finalized canonical root.

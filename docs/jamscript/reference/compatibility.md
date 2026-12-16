@@ -21,6 +21,10 @@ For a particular artifact, keep and trust:
 
 The selected release assets and generated build metadata define what was actually used.
 
+## For DevNode
+
+Keep the native artifact and ABI from the same build with the local database. The source CLI pins the prebuilt engine and its SHA-256 digests. See the [DevNode guide](../getting-started/devnode.md) for platform requirements.
+
 ## For network compatibility
 
 JamScript compilation does not require MiniJAM or Jambda. MiniJAM is a downstream deployment/execution target, so network compatibility must be checked separately.

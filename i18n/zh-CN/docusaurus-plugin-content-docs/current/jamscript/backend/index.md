@@ -21,6 +21,8 @@ frontend / @jamscript/client
       └── Formal RPC / Work path
 ```
 
+DevNode 提供独立的回环 HTTP API，用于查询本地状态和交易回执。使用 `jams dev` 时请参阅[本地 DevNode 指南](../getting-started/devnode.md)。
+
 ## 安装
 
 正常 JamScript installer 会把匹配的原生 Backend 与 CLI、托管工具链一起安装：

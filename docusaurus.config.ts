@@ -58,7 +58,8 @@ const config: Config = {
           {label: 'MINI Ecosystem', to: '/docs/ecosystem'},
         ]},
         {title: 'Developers', items: [
-          {label: 'JamScript Quickstart', to: '/docs/jamscript/getting-started/quickstart'},
+          {label: 'Run a Local DevNode', to: '/docs/jamscript/getting-started/devnode'},
+          {label: 'Deploy to MiniJAM', to: '/docs/jamscript/getting-started/quickstart'},
           {label: 'Run MiniJAM locally', to: '/docs/minijam/developers/local-docker'},
           {label: 'Stage-0 archive', to: '/docs/archive/stage-0-playground'},
         ]},

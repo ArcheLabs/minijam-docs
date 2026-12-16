@@ -21,6 +21,10 @@ JamScript 同时存在多个独立演进的边界：源语言、compiler backend
 
 所选择的 release asset 与生成 build metadata 才能说明实际使用了什么。
 
+## DevNode 兼容性
+
+使用同一次构建的原生产物及 ABI，并与本地数据库一同保存。源码版 CLI 固定了预编译执行器及其 SHA-256。平台要求见[本地 DevNode 指南](../getting-started/devnode.md)。
+
 ## 网络兼容性
 
 JamScript 编译不依赖 MiniJAM 或 Jambda。MiniJAM 是下游 deployment/execution target，因此网络 compatibility 必须单独检查。
