@@ -3,6 +3,14 @@
     "message": "文档",
     "description": "The title of the footer links column with title=Documentation in the footer"
   },
+  "link.item.label.Run a Local DevNode": {
+    "message": "运行本地 DevNode",
+    "description": "Footer link to the JamScript DevNode guide"
+  },
+  "link.item.label.Deploy to MiniJAM": {
+    "message": "部署到 MiniJAM",
+    "description": "Footer link to the JamScript network deployment guide"
+  },
   "link.title.Project": {
     "message": "项目",
     "description": "The title of the footer links column with title=Project in the footer"

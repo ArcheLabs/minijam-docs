@@ -24,7 +24,7 @@ export default function Home(): React.ReactElement {
           <h1><Translate>Build on JAM</Translate></h1>
           <p><Translate>Build, run, and understand JAM Services with MiniJAM and JamScript.</Translate></p>
           <div className={styles.buttons}>
-            <Link className="button button--primary button--lg" to="/docs/jamscript/getting-started/quickstart"><Translate>Get started</Translate></Link>
+            <Link className="button button--primary button--lg" to="/docs/jamscript/getting-started/devnode"><Translate>Get started</Translate></Link>
             <Link className="button button--secondary button--lg" to="/docs/minijam"><Translate>Explore MiniJAM</Translate></Link>
           </div>
         </div>

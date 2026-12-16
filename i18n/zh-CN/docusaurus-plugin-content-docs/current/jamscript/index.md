@@ -10,36 +10,16 @@ JamScript 是用于构建 JAM Service 的 TypeScript-like 语言与工具链。�
 底层细节封装在确定性的构建流程、typed application interface、managed state、
 Ownership、部署流程和 `jams` CLI 之后。
 
-## 安装
+## 选择开发方式
 
-```bash
-curl -fsSL https://install.minijam.xyz/jamscript | bash
-```
+| 方式 | 适用场景 | 确认方式 |
+| --- | --- | --- |
+| [本地 DevNode](./getting-started/devnode.md) | 从源码构建，用 `jams dev` 在本机运行原生 JAM 服务 | 本地提交 |
+| [MiniJAM 部署](./getting-started/quickstart.md) | 使用发行版 CLI 和托管工具链，构建并部署到已配置的 MiniJAM 网络 | 网络最终确认 |
 
-installer 会自动选择最新发布的 JamScript 版本，并安装：
-
-- `jams` CLI；
-- 托管 compiler/toolchain；
-- 匹配的原生 JamScript Backend。
-
-当前原生 release 支持 Linux x86_64 和 macOS Apple Silicon。版本固定与手动安装请
-参阅[安装](./getting-started/installation.md)。
-
-```text
-service.ts
-   ↓
-JamScript compiler / managed toolchain
-   ↓
-service.pvm + service.blob + ABI
-   ↓
-显式部署
-   ↓
-MiniJAM
-   ↓
-JamScript Backend
-   ↓
-typed client / frontend
-```
+DevNode 可自动下载锁定的预编译执行器，在本机运行 Refine 和 Accumulate，
+并保存应用状态及回执。可以从计数器示例开始，也可以查看
+[Locus 接入源码](https://github.com/ArcheLabs/locus)。
 
 ## Language 与 Toolchain
 
@@ -47,7 +27,7 @@ typed client / frontend
 release build 使用托管工具链，因此应用项目不需要自行维护 Rust、LLVM、Node 或
 MiniJAM 源码 checkout。
 
-从[快速开始](./getting-started/quickstart.md)入门。
+从[运行本地 DevNode](./getting-started/devnode.md)入门。
 
 ## Managed State
 

@@ -34,6 +34,7 @@ const sidebars: SidebarsConfig = {
     ]},
     {type: 'category', label: 'JamScript', link: {type: 'doc', id: 'jamscript/index'}, collapsed: false, items: [
       {type: 'category', label: 'Getting Started', items: [
+        'jamscript/getting-started/devnode',
         'jamscript/getting-started/quickstart',
         'jamscript/getting-started/installation',
         'jamscript/getting-started/first-service',

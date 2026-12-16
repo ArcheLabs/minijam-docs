@@ -5,6 +5,8 @@ description: Install the JamScript CLI, managed toolchain, and matching backend.
 
 # Install JamScript
 
+This page covers the published CLI, managed toolchain, and MiniJAM backend. Use the [DevNode guide](./devnode.md) for local development from the JamScript source checkout.
+
 ## Quick install
 
 For normal development, use the official installer:
@@ -133,7 +135,7 @@ If you do not want to pipe the installer into Bash:
    `PATH`;
 5. run `jams toolchain install` and `jams toolchain verify`.
 
-Source builds are intended for work on JamScript itself, not as the recommended
-application-development installation path.
+For local native app development with a source-built CLI, use the
+[DevNode setup](./devnode.md).
 
-Continue with the [Quickstart](./quickstart.md).
+Continue with [Deploy to MiniJAM](./quickstart.md).

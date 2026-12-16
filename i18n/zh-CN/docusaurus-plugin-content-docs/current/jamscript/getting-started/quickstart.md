@@ -1,12 +1,14 @@
 ---
-title: JamScript 快速开始
+title: 部署到 MiniJAM
 description: 安装 JamScript、创建 Service、完成构建并部署到 MiniJAM。
 ---
 
-# JamScript 快速开始
+# 部署到 MiniJAM
 
 本教程会安装 JamScript、创建一个小型 Service、构建 PVM artifact，并部署到已配置
 的 MiniJAM 网络。
+
+如需在单机上执行服务并查看交易回执，请参阅[运行本地 DevNode](./devnode.md)。
 
 ## 1. 安装 JamScript
 

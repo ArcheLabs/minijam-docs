@@ -9,6 +9,8 @@ JamScript separates **build** from **deployment**.
 
 A canonical build produces a network-independent Service artifact. Deployment is a later control-plane operation that selects a target network, verifies the artifact and network identity, and creates the Service.
 
+For local execution of a native artifact with persistent state, see [Run a Local DevNode](../getting-started/devnode.md). The steps below apply to network deployment.
+
 ## Named networks
 
 Deployment targets belong in project/network configuration rather than Service source code.
