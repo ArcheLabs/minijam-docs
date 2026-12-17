@@ -5,7 +5,7 @@ description: Install the JamScript CLI, managed toolchain, and matching backend.
 
 # Install JamScript
 
-This page covers the published CLI, managed toolchain, and MiniJAM backend. Use the [DevNode guide](./devnode.md) for local development from the JamScript source checkout.
+The RC13 Linux x86-64 installer includes the DevNode runtime. Run `jams dev --demo` after installation. See the [local DevNode guide](./devnode.md).
 
 ## Quick install
 
@@ -68,11 +68,11 @@ For reproducible development or CI, pin an immutable release tag:
 
 ```bash
 curl -fsSL https://install.minijam.xyz/jamscript \
-  | bash -s -- --version v0.1.0-rc.7
+  | bash -s -- --version v0.1.0-rc.13
 ```
 
 The installer resolves the matching backend release automatically. For the
-example above, that is `backend-v0.1.0-rc.7`.
+example above, that is `backend-v0.1.0-rc.13`.
 
 A custom binary directory can be selected with:
 

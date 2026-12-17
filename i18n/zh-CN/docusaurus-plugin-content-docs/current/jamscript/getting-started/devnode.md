@@ -9,47 +9,31 @@ description: 在本机构建并运行原生 JamScript 服务，自动安装执�
 编译后服务的 Refine 和 Accumulate 入口，将应用状态、待执行交易和回执存入
 SQLite，并在回环地址提供 HTTP API。
 
-## 1. 准备工具链
+## 1. 用官方安装器安装
 
-预编译执行器支持 **Linux x86-64，glibc 2.34 或更新版本**。
-请准备 Git、curl、支持虚拟环境的 Python 3.11 或更新版本，以及通过 rustup
-安装的 Rust。此流程使用 JamScript 源码版。
-
-```bash
-git clone https://github.com/ArcheLabs/JamScript.git
-cd JamScript
-rustup toolchain install nightly-2026-05-02 --component rust-src
-cargo install cargo-jam-build --version 0.2.0 --locked
-
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r tools/jam-native/requirements.txt
-
-cargo build --locked -p jamscript-cli
-export PATH="$PWD/target/debug:$PATH"
-```
-
-仓库已固定 Rust 工具链。本流程在 JamScript 主分支提交
-[`8be8a08`](https://github.com/ArcheLabs/JamScript/commit/8be8a0840172e0420cd882e6755921a81f2f5e6c)
-上核对。如需使用发行版托管编译器和网络 Backend，请参阅[安装 JamScript](./installation.md)。
-
-## 2. 构建计数器并启动节点
-
-从 JamScript 源码目录运行以下命令。首次启动请使用新的数据目录。
+[JamScript v0.1.0-rc.13](https://github.com/ArcheLabs/JamScript/releases/tag/v0.1.0-rc.13) 在 **Ubuntu 24.04 x86-64（glibc 2.39 或更高版本）** 上随 CLI
+安装 DevNode 运行时和预编译计数器。以普通用户运行安装器。
 
 ```bash
-jams native build examples/jam-native-counter/service.ts --output .jams/dev/counter
-jams dev --artifact .jams/dev/counter --data .jams/dev/db --service 1000
+curl -fsSL https://install.minijam.xyz/jamscript | bash
+export PATH="$HOME/.local/bin:$PATH"
+jams --version
 ```
 
-本机没有执行器时，`jams dev` 会下载
-[锁定的 DevNode 执行器](https://github.com/ArcheLabs/JamScript/releases/tag/devnode-probe-0.1.0)。
-它使用源码中固定的 SHA-256 校验压缩包与二进制，再将执行器缓存到
-`$XDG_CACHE_HOME/jamscript/engines`，默认路径为 `~/.cache/jamscript/engines`。
-自动安装无需私有 Jambda 源码访问权限。后续启动可离线复用已验证的缓存。
+## 2. 启动计数器
 
-也可以用 `--engine /绝对路径/probe` 显式指定执行器。显式指定的路径优先，其次使用
-本机已构建的执行器，最后尝试下载。
+在一个新的工作目录中运行：
+
+```bash
+jams dev --demo
+```
+
+首次启动时，如果本机没有执行器，DevNode 会自动下载锁定的
+[probe 0.1.0](https://github.com/ArcheLabs/JamScript/releases/tag/devnode-probe-0.1.0)，
+校验压缩包和可执行文件的 SHA-256，再缓存到
+`$XDG_CACHE_HOME/jamscript/engines`，默认位于 `~/.cache/jamscript/engines`。
+此流程无需 Python、Rust、JamScript 源码或私有 Jambda 仓库权限。
+如需固定 RC13，请参阅[安装指南](./installation.md)。
 
 ## 3. 提交并读取交易
 
@@ -72,14 +56,45 @@ curl -fsS "$base/query" --json '{"query":"count"}'
 
 ## 4. 重启并检查持久化
 
-按 Ctrl+C 停止节点。在同一源码目录中使用原数据目录重启。
+按 Ctrl+C 停止节点。在同一工作目录中使用原数据目录重启。
 
 ```bash
-jams dev --data .jams/dev/db
+jams dev --data .jams/dev
 ```
 
 查询仍会返回 `3`。数据库保存服务身份、代码、ABI、状态和回执。更换服务时请使用新的
 数据目录。
+
+## 可选：从源码构建
+
+自定义原生服务或修改编译器时，可以在 Linux 上从 RC13 源码构建。
+准备 Git、支持虚拟环境的 Python 3.11+ 和 rustup，再运行以下命令。
+
+```bash
+git clone https://github.com/ArcheLabs/JamScript.git
+cd JamScript
+git checkout v0.1.0-rc.13
+rustup toolchain install nightly-2026-05-02 --component rust-src
+cargo install cargo-jam-build --version 0.2.0 --locked
+
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r tools/jam-native/requirements.txt
+
+cargo build --locked -p jamscript-cli
+export PATH="$PWD/target/debug:$PATH"
+```
+
+```bash
+jams native build examples/jam-native-counter/service.ts --output .jams/dev/counter
+jams dev --artifact .jams/dev/counter --data .jams/source-demo
+```
+
+已有原生产物时，也可以直接用已安装的 CLI 运行。首次启动请指定新的数据目录。
+
+```bash
+jams dev --artifact /path/to/artifact --data /path/to/new-devnode-data
+```
 
 ## 开发范围
 
