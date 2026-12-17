@@ -5,7 +5,7 @@ description: 安装 JamScript CLI、托管工具链和匹配的 Backend。
 
 # 安装 JamScript
 
-本页介绍发行版 CLI、托管工具链及 MiniJAM Backend。源码版单机开发流程见[本地 DevNode 指南](./devnode.md)。
+RC13 的 Linux x86-64 安装包包含 DevNode 运行时。安装后运行 `jams dev --demo`。详见[本地 DevNode 指南](./devnode.md)。
 
 ## 快速安装
 
@@ -64,13 +64,13 @@ jams toolchain path
 
 ```bash
 curl -fsSL https://install.minijam.xyz/jamscript \
-  | bash -s -- --version v0.1.0-rc.7
+  | bash -s -- --version v0.1.0-rc.13
 ```
 
 installer 会自动选择匹配的 Backend release。以上示例对应：
 
 ```text
-backend-v0.1.0-rc.7
+backend-v0.1.0-rc.13
 ```
 
 也可以指定二进制目录：

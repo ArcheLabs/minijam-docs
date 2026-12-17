@@ -14,7 +14,7 @@ Ownership、部署流程和 `jams` CLI 之后。
 
 | 方式 | 适用场景 | 确认方式 |
 | --- | --- | --- |
-| [本地 DevNode](./getting-started/devnode.md) | 从源码构建，用 `jams dev` 在本机运行原生 JAM 服务 | 本地提交 |
+| [本地 DevNode](./getting-started/devnode.md) | 安装 RC13，用 `jams dev --demo` 启动原生计数器 | 本地提交 |
 | [MiniJAM 部署](./getting-started/quickstart.md) | 使用发行版 CLI 和托管工具链，构建并部署到已配置的 MiniJAM 网络 | 网络最终确认 |
 
 DevNode 可自动下载锁定的预编译执行器，在本机运行 Refine 和 Accumulate，

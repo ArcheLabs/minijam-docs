@@ -15,7 +15,7 @@ and the `jams` CLI.
 
 | Path | Use it to | Confirmation |
 | --- | --- | --- |
-| [Local DevNode](./getting-started/devnode.md) | Build from source and run a native JAM service on one machine with `jams dev` | Local commit |
+| [Local DevNode](./getting-started/devnode.md) | Install RC13 and start a native counter with `jams dev --demo` | Local commit |
 | [MiniJAM deployment](./getting-started/quickstart.md) | Install the published CLI and deploy a managed-toolchain artifact to a configured MiniJAM network | Network finality |
 
 The DevNode can download its pinned prebuilt execution engine. It runs Refine
